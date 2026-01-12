@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Contacto | Magic Look Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FUENTE -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7f7fb;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background:linear-gradient(90deg,#e295b5,#d7a9c8);
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-weight:600;
+    font-size:20px;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    position:relative;
+    font-weight:500;
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:white;
+    transition:.3s;
+}
+
+.menu a:hover::after,
+.menu a.active::after{
+    width:100%;
+}
+
+/* ===== CONTACTO ===== */
+.contact{
+    max-width:1000px;
+    margin:50px auto;
+    background:white;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+.contact h2{
+    color:#c08497;
+    margin-bottom:10px;
+}
+
+.contact p{
+    margin-bottom:30px;
+    color:#666;
+}
+
+.contact-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+/* INFO */
+.info{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.info-item{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    font-size:15px;
+    color:#555;
+}
+
+.info-item i{
+    font-size:22px;
+    color:#e295b5;
+}
+
+/* FORMULARIO */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+input, textarea{
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#e295b5;
+}
+
+.whatsapp{
+    margin-top:10px;
+    background:linear-gradient(90deg,#25d366,#20b858);
+    text-align:center;
+    padding:14px;
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:scale(1.03);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#f9f1f4;
+    padding:30px 20px;
+    margin-top:60px;
+}
+
+.footer-content{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-content h4{
+    color:#c08497;
+    margin-bottom:10px;
+}
+
+.footer-content p,
+.footer-content a{
+    color:#777;
+    font-size:14px;
+    text-decoration:none;
+}
+
+.social{
+    display:flex;
+    gap:15px;
+    font-size:18px;
+}
+
+.social a{
+    color:#e295b5;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .contact-content{
+        grid-template-columns:1fr;
+    }
+
+    .footer-content{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .social{
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">MAGIC LOOK STORE</div>
+    <nav class="menu">
+        <a href="index.html">Catálogo</a>
+        <a href="contact.html" class="active">Contáctanos</a>
+    </nav>
+</header>
+
+<!-- CONTACTO -->
+<section class="contact">
+    <h2>Contáctanos</h2>
+    <p>Estamos listas para ayudarte con amor, estilo y profesionalismo 💕</p>
+
+    <div class="contact-content">
+
+        <!-- INFO -->
+        <div class="info">
+            <div class="info-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>+57 322 315 0111</span>
+            </div>
+
+            <div class="info-item">
+                <i class="fab fa-instagram"></i>
+                <span>@magiclookstore10</span>
+            </div>
+
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Popayán, Colombia</span>
+            </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <form>
+            <input type="text" placeholder="Tu nombre" required>
+            <textarea rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+
+            <a class="whatsapp" 
+               href="https://wa.me/573223150111" 
+               target="_blank">
+               Escríbenos por WhatsApp
+            </a>
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div>
+            <h4>Magic Look Store</h4>
+            <p>Elegancia, belleza y estilo para ti ✨</p>
+        </div>
+
+        <div>
+            <h4>Contacto</h4>
+            <p>Popayán, Colombia</p>
+            <p>WhatsApp: 322 315 0111</p>
+        </div>
+
+        <div>
+            <h4>Síguenos</h4>
+            <div class="social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

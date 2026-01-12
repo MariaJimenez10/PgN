@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Magic Look Store</title>
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fce4ec;
+        }
+
+        .bg-gradient-pink {
+            background: linear-gradient(180deg, #d81b60 0%, #ad1457 100%);
+        }
+
+        .bg-gradient-pink .nav-link,
+        .bg-gradient-pink .sidebar-brand-text,
+        .bg-gradient-pink i {
+            color: #fff !important;
+        }
+
+        .bg-gradient-pink .nav-item.active .nav-link,
+        .bg-gradient-pink .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+        }
+
+        .btn-pink {
+            background-color: #d81b60;
+            color: #fff;
+            border-radius: 30px;
+            padding: 10px 25px;
+        }
+
+        .btn-pink:hover {
+            background-color: #ad1457;
+            color: #fff;
+        }
+
+        .btn-outline-pink {
+            border: 2px solid #d81b60;
+            color: #d81b60;
+            border-radius: 30px;
+            padding: 10px 25px;
+        }
+
+        .btn-outline-pink:hover {
+            background-color: #d81b60;
+            color: #fff;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+            border-radius: 15px;
+            color: #fff;
+        }
+
+        .icon-pink {
+            color: #d81b60;
+        }
+
+        .final-text {
+            color: #ad1457;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-pink sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="#">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Magic Look <sup>Store</sup></div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item active">
+                <a class="nav-link" href="/index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Productos</div>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#belleza"
+                    aria-expanded="false" aria-controls="belleza">
+                    <i class="fas fa-paint-brush"></i>
+                    <span>Belleza</span>
+                </a>
+                <div id="belleza" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Maquillaje</h6>
+                        <a class="collapse-item" href="/Items/belleza.html">Sombras</a>
+                        <a class="collapse-item" href="#">Delineadores</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#moda">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Moda</span>
+                </a>
+                <div id="moda" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="/Items/moda.html">Camisas</a>
+                        <a class="collapse-item" href="/Items/medias.html">Medias</a>
+                        <a class="collapse-item" href="/Items/pijamas.html">Pijamas</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#bolsos">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Bolsos</span>
+                </a>
+                <div id="bolsos" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="#">Bolsos dama</a>
+                        <a class="collapse-item" href="#">Mochilas</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#papeleria"
+                    aria-expanded="false" aria-controls="papeleria">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Papelería</span>
+                </a>
+                <div id="papeleria" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="#">Cuadernos</a>
+                        <a class="collapse-item" href="#">Lapiceros</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#contacto">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>Contáctanos</span>
+                </a>
+                <div id="contacto" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="#">WhatsApp</a>
+                        <a class="collapse-item" href="#">Instagram</a>
+                        <a class="collapse-item" href="#">Correo</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider d-none d-md-block">
+        </ul>
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <div class="container-fluid mt-4">
+                </div>
+            </div>
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="text-center my-auto">
+                        <span>© Magic Look Store 2026</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+</body>
+
+</html>

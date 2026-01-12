@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Magic Look Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FUENTE -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f7f7fb;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:linear-gradient(180deg,#e91e63,#c2185b);
+    color:white;
+    padding:25px 15px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+/* ===== LOGO TIPO IMAGEN ===== */
+.logo{
+    background:#e91e63;
+    padding:18px 15px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:30px;
+}
+
+.logo i{
+    background:white;
+    color:#e91e63;
+    padding:10px;
+    border-radius:8px;
+    font-size:20px;
+}
+
+.logo-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+}
+
+.logo-title{
+    color:white;
+    font-weight:700;
+    letter-spacing:1px;
+    font-size:16px;
+}
+
+.logo-sub{
+    color:white;
+    font-size:11px;
+    letter-spacing:2px;
+    opacity:.9;
+}
+
+/* MENÚ */
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 15px;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    margin-bottom:8px;
+    transition:.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:rgba(255,255,255,.25);
+}
+
+.section{
+    margin:20px 15px 10px;
+    font-size:12px;
+    opacity:.85;
+}
+
+/* ===== CONTENIDO ===== */
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* PRODUCTOS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.card h4{
+    margin:10px 0;
+}
+
+.card button{
+    background:#e91e63;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* BOTÓN CARRITO */
+.cart-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#e91e63;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:12px 18px;
+    font-size:18px;
+    cursor:pointer;
+    z-index:1000;
+}
+
+/* CARRITO */
+.cart{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:350px;
+    height:100vh;
+    background:white;
+    box-shadow:-5px 0 15px rgba(0,0,0,.2);
+    padding:20px;
+    transition:.4s;
+    z-index:2000;
+}
+
+.cart.active{ right:0; }
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.cart-header h3{
+    color:#e91e63;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.qty button{
+    background:#e91e63;
+    color:white;
+    border:none;
+    padding:4px 8px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.remove{
+    background:none;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    color:red;
+}
+
+.total{
+    font-size:18px;
+    font-weight:600;
+    color:#e91e63;
+    margin-top:10px;
+}
+
+.whatsapp{
+    background:#25d366;
+    color:white;
+    border:none;
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-top:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+<style>
+    /* ===== MENU DESPLEGABLE ===== */
+.menu details {
+    margin-bottom: 8px;
+}
+
+.menu summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    cursor: pointer;
+    border-radius: 12px;
+    list-style: none;
+}
+
+.menu summary:hover {
+    background: rgba(255,255,255,.25);
+}
+
+.menu details[open] summary {
+    background: rgba(255,255,255,.3);
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu details a {
+    display: block;
+    padding: 10px 15px 10px 45px;
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.menu details a:hover {
+    background: rgba(255,255,255,.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+   <div class="logo">
+    <i class="fas fa-shopping-bag"></i>
+    <div class="logo-text">
+        <span class="logo-title">MAGIC LOOK</span>
+        <span class="logo-sub">STORE</span>
+    </div>
+</div>
+<div class="menu">
+
+    <a href="../index.html" class="active">
+    <i class="fas fa-home"></i> Inicio
+</a>
+
+
+    <div class="section">PRODUCTOS</div>
+
+    <!-- BELLEZA -->
+    <details>
+        <summary><i class="fas fa-paint-brush"></i> Belleza</summary>
+        <a href="/Items/belleza.html">Sombras</a>
+        <a href="labiales.html">Labiales</a>
+        <a href="delineadores.html">Delineadores</a>
+    </details>
+
+    <!-- MODA -->
+    <details>
+        <summary><i class="fas fa-tshirt"></i> Moda</summary>
+        <a href="/Items/moda.html">Camisas</a>
+        <a href="/Items/pijamas.html">Pijamas</a>
+        <a href="/Items/medias.html">Medias</a>
+    </details>
+
+    <!-- BOLSOS -->
+    <details>
+        <summary><i class="fas fa-bag-shopping"></i> Bolsos</summary>
+        <a href="bolsos-dama.html">Bolsos Dama</a>
+        <a href="mochilas.html">Mochilas</a>
+    </details>
+
+    <!-- PAPELERÍA -->
+    <details>
+        <summary><i class="fas fa-pencil-alt"></i> Papelería</summary>
+        <a href="cuadernos.html">Cuadernos</a>
+        <a href="lapiceros.html">Lapiceros</a>
+    </details>
+
+    <div class="section">OTROS</div>
+
+    <a href="contacto.html">
+        <i class="fas fa-envelope"></i> Contáctanos
+    </a>
+
+</div>
+</div>
+
+<!-- ===== CONTENIDO ===== -->
+<div class="main">
+
+<button class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></button>
+
+<div class="products">
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h4>Labial Matte</h4>
+        <p>$15.000</p>
+        <button onclick="add('Labial Matte',15000)">Añadir al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h4>Sombras Pro</h4>
+        <p>$35.000</p>
+        <button onclick="add('Sombras Pro',35000)">Añadir al carrito</button>
+    </div>
+</div>
+
+</div>
+
+<!-- ===== CARRITO ===== -->
+<div class="cart" id="cart">
+    <div class="cart-header">
+        <h3>Tu carrito</h3>
+        <span onclick="toggleCart()" style="cursor:pointer">✖</span>
+    </div>
+
+    <div id="items"></div>
+    <div class="total" id="total">Total: $0</div>
+
+    <button class="whatsapp" onclick="whatsapp()">Comprar por WhatsApp</button>
+</div>
+
+<script>
+let cart=[];
+
+function toggleCart(){
+    document.getElementById('cart').classList.toggle('active');
+}
+
+function add(name,price){
+    const p=cart.find(i=>i.name===name);
+    if(p) p.qty++;
+    else cart.push({name,price,qty:1});
+    render();
+    toggleCart();
+}
+
+function render(){
+    let html='';
+    let totalItems=0;
+    let totalPrice=0;
+
+    cart.forEach((p,i)=>{
+        totalItems += p.qty;
+        totalPrice += p.price * p.qty;
+
+        html+=`
+        <div class="cart-item">
+            <div>
+                <strong>${p.name}</strong><br>
+                $${p.price.toLocaleString()}
+            </div>
+            <div class="qty">
+                <button onclick="qty(${i},-1)">-</button>
+                ${p.qty}
+                <button onclick="qty(${i},1)">+</button>
+                <button class="remove" onclick="del(${i})">❌</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById('items').innerHTML = html;
+    document.getElementById('count').innerText = totalItems;
+    document.getElementById('total').innerText =
+        `Total: $${totalPrice.toLocaleString()}`;
+}
+
+function qty(i,v){
+    cart[i].qty += v;
+    if(cart[i].qty <= 0) cart.splice(i,1);
+    render();
+}
+
+function del(i){
+    cart.splice(i,1);
+    render();
+}
+
+function whatsapp(){
+    if(cart.length === 0){
+        alert('Tu carrito está vacío');
+        return;
+    }
+
+    let totalPrice = 0;
+    let msg = 'Hola,quiero comprar:%0A%0A';
+
+    cart.forEach(p=>{
+        const subtotal = p.price * p.qty;
+        totalPrice += subtotal;
+        msg += `• ${p.name} x${p.qty} = $${subtotal.toLocaleString()}%0A`;
+    });
+
+    msg += `%0A*Total a pagar:* $${totalPrice.toLocaleString()}%0A`;
+    msg += `%0AGracias `;
+
+    window.open('https://wa.me/573223150111?text='+msg,'_blank');
+}
+</script>
+
+</body>
+</html>
